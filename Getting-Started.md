@@ -79,3 +79,35 @@ mutations:
 ```
 
 Examples can be seen in [`ace-lab/rspec-questionwriter/examples/`](https://github.com/ace-lab/rspec-questionwriter/tree/master/examples). 
+
+## Running the generator
+
+We recommend calling the module by the python handle for running modules (`python -m`). This tool must be called once for each question that has a unique output directory / SUT pair. The command line call follows the structure below:
+```
+python3 -m rspecFppGen <output directory> <SUT directory> <input yaml file> [<additional input yaml file1> [<additional input yaml file1> [...]]]
+```
+
+
+For example, after cloning `ace-lab/rspec-questionwriter`, to make the `leap_year` example question in a new `examples/questions/` directory on a system with python3 installed:
+```
+.../rspec-questionwriter/ $ cd examples
+.../rspec-questionwriter/examples $ mkdir questions
+.../rspec-questionwriter/examples $ python -m rspecFppGen questions/ leap_year/app/ leap_year/leap_year.yaml
+Running FPP generator
+Generating from source examples/questions//leap_year.py
+- Extracting from source...
+- Creating destination directories...
+- Copying leap_year.py to examples/questions/leap_year/source.py ...
+- Populating examples/questions/leap_year ...
+SyntaxError: Could not extract exports from answer
+- Populating examples/questions/leap_year/tests ...
+Done.
+- Overwriting info.json
+- Preparing solution
+- Loading common files
+- Producing mutations
+patching file examples/questions//leap_year//tests/suite0/funcs.rb (read from examples/questions//leap_year//tests/common/funcs.rb)
+patching file examples/questions//leap_year//tests/suite1/funcs.rb (read from examples/questions//leap_year//tests/common/funcs.rb)
+- Writing grader metadata
+.../rspec-questionwriter/examples $ 
+```
