@@ -33,7 +33,7 @@ Every question should have:
 4) What segments of the solution to blank out for the student 
 5) A number of mutations to be applied to the system under test 
 
-If we have some app in `<dir>/` and would like to generate a question using it, we should write our question a file named `<question_name>.yaml`.
+If we have some app in `<dir>/` and would like to generate a question using it, we should write our question in a file named `<question_name>.yaml`.
 This file should include:
 - The prompt of the question (`prompt:`)
 - The file that a student test suite would be written to (`submit_to:`)
